@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPOGRAFI INTERAKTIF - Media Pembelajaran</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700&family=Garamond&family=Pacifico&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ==================== SPLASH SCREEN / LANDING PAGE ==================== -->
+    <section id="splashScreen" class="splash-screen active">
+        <div class="splash-background"></div>
+        <div class="splash-content">
+            <!-- Animasi teks welcome -->
+            <div class="splash-animation">
+                <h1 class="splash-title">TIPOGRAFI INTERAKTIF</h1>
+                <p class="splash-subtitle">Belajar Huruf, Membangun Pesan Visual</p>
+            </div>
+
+            <!-- Quote -->
+            <div class="splash-quote">
+                <p><i class="fas fa-quote-left"></i> Huruf bukan sekadar untuk dibaca, tetapi untuk menyampaikan pesan. <i class="fas fa-quote-right"></i></p>
+            </div>
+
+            <!-- Welcome Message -->
+            <div class="welcome-message">
+                <h2>Selamat datang di Media Pembelajaran Interaktif Tipografi</h2>
+            </div>
+
+            <!-- Form Input Nama -->
+            <div class="name-input-container">
+                <div class="input-group">
+                    <input type="text" id="studentName" placeholder="Masukkan nama Anda..." maxlength="50">
+                    <button id="startBtn" class="btn btn-primary">Mulai Belajar</button>
+                </div>
+                <div id="nameError" class="error-message"></div>
+            </div>
+
+            <!-- Music Toggle -->
+            <div class="music-toggle">
+                <button id="musicToggle" class="btn btn-icon">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hidden Audio Element -->
+        <audio id="bgMusic" loop>
+            <source src="audio/background-music.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <!-- ==================== MAIN DASHBOARD ==================== -->
+    <section id="dashboard" class="dashboard-section hidden">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <h1>TIPOGRAFI INTERAKTIF</h1>
+                <p id="welcomeText" class="welcome-text"></p>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button id="themeBtn" class="btn btn-icon" title="Ubah tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <button id="settingsBtn" class="btn btn-icon" title="Pengaturan">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="dashboard-nav">
+            <button class="nav-btn active" data-nav="menu">Menu Utama</button>
+            <button class="nav-btn" data-nav="profile">Profil</button>
+            <button class="nav-btn" data-nav="highscores">Skor Tertinggi</button>
+        </nav>
+
+        <!-- Main Menu Grid -->
+        <section id="menuSection" class="dashboard-content active">
+            <div class="menu-grid">
+                <!-- Card 1: Tujuan Pembelajaran -->
+                <div class="menu-card" data-menu="learning-objectives">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Tujuan Pembelajaran</h3>
+                    <p>Pahami tujuan belajar tipografi</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 2: Materi Tipografi -->
+                <div class="menu-card" data-menu="materials">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Materi Tipografi</h3>
+                    <p>Pelajari konsep dan teori tipografi</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 3: Galeri Font -->
+                <div class="menu-card" data-menu="font-gallery">
+                    <div class="card-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Galeri Font</h3>
+                    <p>Jelajahi berbagai jenis dan gaya huruf</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 4: Permainan Edukatif -->
+                <div class="menu-card" data-menu="games">
+                    <div class="card-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Permainan Edukatif</h3>
+                    <p>Belajar sambil bermain dengan menyenangkan</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 5: Asesmen -->
+                <div class="menu-card" data-menu="assessment">
+                    <div class="card-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Asesmen Akhir</h3>
+                    <p>Uji pemahaman dengan soal komprehensif</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 6: Skor Tertinggi -->
+                <div class="menu-card" data-menu="highscores">
+                    <div class="card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Skor Tertinggi</h3>
+                    <p>Lihat daftar pencapaian terbaik</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 7: Profil Saya -->
+                <div class="menu-card" data-menu="profile">
+                    <div class="card-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Profil Saya</h3>
+                    <p>Lihat pencapaian dan statistik Anda</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Card 8: Keluar -->
+                <div class="menu-card" data-menu="logout">
+                    <div class="card-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h3>Keluar</h3>
+                    <p>Keluar dari aplikasi pembelajaran</p>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tujuan Pembelajaran Section -->
+        <section id="learningObjectivesSection" class="dashboard-content hidden">
+            <div class="section-header">
+                <button class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <h2>Tujuan Pembelajaran</h2>
+            </div>
+            <div class="objectives-container">
+                <div class="objective-card">
+                    <div class="objective-number">1</div>
+                    <h3>Menjelaskan Pengertian Tipografi</h3>
+                    <p>Memahami definisi, fungsi, dan peran tipografi dalam desain komunikasi visual</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">2</div>
+                    <h3>Mengidentifikasi Anatomi Huruf</h3>
+                    <p>Mengenal bagian-bagian huruf seperti baseline, ascender, descender, dan serif</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">3</div>
+                    <h3>Membedakan Jenis-Jenis Huruf</h3>
+                    <p>Mengenali perbedaan antara Serif, Sans Serif, Script, dan Display fonts</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">4</div>
+                    <h3>Menganalisis Karakter Visual Huruf</h3>
+                    <p>Memahami bagaimana bentuk dan karakter huruf mempengaruhi persepsi visual</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">5</div>
+                    <h3>Memilih Huruf Sesuai Kebutuhan</h3>
+                    <p>Menentukan font yang tepat berdasarkan konteks dan tujuan desain</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">6</div>
+                    <h3>Membuat Komposisi Tipografi</h3>
+                    <p>Merancang dan mengorganisir huruf untuk menciptakan pesan visual yang efektif</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materials Section -->
+        <section id="materialsSection" class="dashboard-content hidden">
+            <div class="section-header">
+                <button class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <h2>Materi Pembelajaran Tipografi</h2>
+            </div>
+            
+            <!-- Material Navigation -->
+            <div class="material-nav">
+                <button class="material-nav-btn active" data-material="1">Pengertian</button>
+                <button class="material-nav-btn" data-material="2">Anatomi Huruf</button>
+                <button class="material-nav-btn" data-material="3">Jenis Huruf</button>
+                <button class="material-nav-btn" data-material="4">Prinsip</button>
+                <button class="material-nav-btn" data-material="5">Hierarki</button>
+                <button class="material-nav-btn" data-material="6">Penerapan DKV</button>
+            </div>
+
+            <!-- Material Content -->
+            <div class="material-content">
+                <!-- Material 1: Pengertian Tipografi -->
+                <div class="material-page active" data-material-id="1">
+                    <h3>Pengertian Tipografi</h3>
+                    <div class="material-body">
+                        <div class="material-text">
+                            <h4>Definisi Tipografi</h4>
+                            <p>Tipografi adalah seni dan teknik dalam memilih dan mengatur huruf (typeface) untuk menciptakan komposisi visual yang menarik, dapat dibaca, dan efektif menyampaikan pesan kepada pembaca.</p>
+                            
+                            <h4>Fungsi Tipografi</h4>
+                            <ul>
+                                <li><strong>Komunikasi:</strong> Menyampaikan pesan dengan jelas dan efektif</li>
+                                <li><strong>Estetika:</strong> Menciptakan daya tarik visual dan keindahan</li>
+                                <li><strong>Identitas Brand:</strong> Membangun pengenalan dan kepercayaan merek</li>
+                                <li><strong>Hierarki Informasi:</strong> Mengorganisir informasi dengan prioritas yang jelas</li>
+                            </ul>
+
+                            <h4>Peran Tipografi dalam DKV</h4>
+                            <p>Dalam Desain Komunikasi Visual, tipografi memiliki peran krusial sebagai elemen desain yang dapat memperkuat pesan visual, menciptakan mood, dan mempengaruhi persepsi audiens terhadap konten yang dipresentasikan.</p>
+                        </div>
+                        <div class="material-visual">
+                            <div class="visual-box" style="font-size: 48px; font-weight: bold; color: #2563EB; text-align: center; padding: 40px;">
+                                TIPOGRAFI
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material 2: Anatomi Huruf -->
+                <div class="material-page" data-material-id="2">
+                    <h3>Anatomi Huruf</h3>
+                    <div class="material-body">
+                        <div class="material-text">
+                            <h4>Bagian-Bagian Huruf</h4>
+                            <div class="anatomy-list">
+                                <div class="anatomy-item">
+                                    <strong>Baseline:</strong> Garis imajiner tempat huruf berdiri
+                                </div>
+                                <div class="anatomy-item">
+                                    <strong>X-height:</strong> Tinggi huruf kecil tanpa ascender dan descender
+                                </div>
+                                <div class="anatomy-item">
+                                    <strong>Ascender:</strong> Bagian huruf yang melampaui x-height ke atas (b, d, h, k, l)
+                                </div>
+                                <div class="anatomy-item">
+                                    <strong>Descender:</strong> Bagian huruf yang melampaui baseline ke bawah (g, j, p, q, y)
+                                </div>
+                                <div class="anatomy-item">
+                                    <strong>Serif:</strong> Garis-garis kecil di ujung huruf pada font Serif
+                                </div>
+                                <div class="anatomy-item">
+                                    <strong>Stem:</strong> Garis vertikal utama yang membentuk struktur huruf
+                                </div>
+                                <div class="anatomy-item">
+                                    <strong>Counter:</strong> Ruang kosong di dalam atau di antara garis-garis huruf
+                                </div>
+                            </div>
+                        </div>
+                        <div class="material-visual">
+                            <div class="anatomy-diagram">
+                                <svg viewBox="0 0 300 400" style="width: 100%; height: 300px;">
+                                    <!-- Diagram Anatomi Huruf -->
+                                    <text x="150" y="200" font-size="120" font-family="serif" text-anchor="middle" fill="#2563EB">h</text>
+                                    <!-- Garis-garis panduan -->
+                                    <line x1="20" y1="100" x2="280" y2="100" stroke="#F97316" stroke-width="2" stroke-dasharray="5,5"/>
+                                    <line x1="20" y1="200" x2="280" y2="200" stroke="#F97316" stroke-width="2" stroke-dasharray="5,5"/>
+                                    <line x1="20" y1="280" x2="280" y2="280" stroke="#F97316" stroke-width="2" stroke-dasharray="5,5"/>
+                                    <!-- Label -->
+                                    <text x="290" y="105" font-size="12" fill="#F97316">Ascender</text>
+                                    <text x="290" y="205" font-size="12" fill="#F97316">Baseline</text>
+                                    <text x="290" y="285" font-size="12" fill="#F97316">Descender</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material 3: Jenis Huruf -->
+                <div class="material-page" data-material-id="3">
+                    <h3>Jenis-Jenis Huruf (Typeface)</h3>
+                    <div class="material-body">
+                        <div class="font-types-grid">
+                            <div class="font-type-card">
+                                <h4>Serif</h4>
+                                <div class="font-example" style="font-family: 'Garamond'; font-size: 36px;">Garamond</div>
+                                <p>Huruf dengan garis kecil (serif) di ujung. Formal, elegan, tradisional. Cocok untuk dokumen resmi, buku, dan koran.</p>
+                            </div>
+                            <div class="font-type-card">
+                                <h4>Sans Serif</h4>
+                                <div class="font-example" style="font-family: Arial; font-size: 36px;">Arial</div>
+                                <p>Huruf tanpa garis tambahan. Modern, bersih, minimalis. Populer untuk website, presentasi, dan desain kontemporer.</p>
+                            </div>
+                            <div class="font-type-card">
+                                <h4>Script</h4>
+                                <div class="font-example" style="font-family: 'Pacifico'; font-size: 32px;">Pacifico</div>
+                                <p>Gaya menulis tangan dengan karakter yang mengalir. Elegan, pribadi, dekoratif. Untuk judul, undangan, dan desain kreatif.</p>
+                            </div>
+                            <div class="font-type-card">
+                                <h4>Display</h4>
+                                <div class="font-example" style="font-family: 'Bebas Neue'; font-size: 36px;">BEBAS NEUE</div>
+                                <p>Desain unik dan berani untuk menarik perhatian. Digunakan untuk headline, poster, dan logo yang bold.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material 4: Prinsip Tipografi -->
+                <div class="material-page" data-material-id="4">
+                    <h3>Prinsip-Prinsip Tipografi</h3>
+                    <div class="material-body">
+                        <div class="principles-grid">
+                            <div class="principle-card">
+                                <h4><i class="fas fa-eye"></i> Legibility</h4>
+                                <p>Kemudahan membaca setiap huruf secara individual. Ukuran, jarak spasi, dan kontras warna harus jelas dan mudah dikenali.</p>
+                            </div>
+                            <div class="principle-card">
+                                <h4><i class="fas fa-book-open"></i> Readability</h4>
+                                <p>Kemudahan membaca teks secara keseluruhan. Meliputi line spacing, letter spacing, dan column width yang proporsional.</p>
+                            </div>
+                            <div class="principle-card">
+                                <h4><i class="fas fa-binoculars"></i> Visibility</h4>
+                                <p>Tingkat keterlihatan elemen tipografi. Dapat dilihat dengan jelas dari jarak tertentu dan dalam berbagai ukuran.</p>
+                            </div>
+                            <div class="principle-card">
+                                <h4><i class="fas fa-lightbulb"></i> Clarity</h4>
+                                <p>Kejelasan pesan yang disampaikan. Tipografi harus mendukung pesan, bukan mengganggu atau membingungkan pembaca.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material 5: Hierarki Tipografi -->
+                <div class="material-page" data-material-id="5">
+                    <h3>Hierarki Tipografi</h3>
+                    <div class="material-body">
+                        <div class="hierarchy-example">
+                            <div class="hierarchy-level">
+                                <h2 style="color: #2563EB; font-size: 48px; margin: 20px 0;">HEADING</h2>
+                                <p style="color: #666; font-size: 14px;">Judul utama - Ukuran besar, warna terang, menarik perhatian</p>
+                            </div>
+                            <div class="hierarchy-level">
+                                <h3 style="color: #2563EB; font-size: 32px; margin: 20px 0;">SUBHEADING</h3>
+                                <p style="color: #666; font-size: 14px;">Judul sekunder - Ukuran sedang, mendukung judul utama</p>
+                            </div>
+                            <div class="hierarchy-level">
+                                <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 20px 0;">Body Text - Teks utama yang mudah dibaca, ukuran sedang, line height proporsional. Ini adalah tempat informasi utama disampaikan kepada pembaca dengan kejelasan maksimal.</p>
+                            </div>
+                        </div>
+                        <div class="hierarchy-tips">
+                            <h4>Tips Membuat Hierarki yang Efektif:</h4>
+                            <ul>
+                                <li>Gunakan variasi ukuran font yang signifikan (minimal 2-3 tingkat)</li>
+                                <li>Manfaatkan ketebalan font (weight) yang berbeda</li>
+                                <li>Terapkan contrast warna untuk membedakan level hierarki</li>
+                                <li>Beri ruang (spacing) yang cukup di antara elemen</li>
+                                <li>Pertahankan konsistensi dalam penggunaan font dan warna</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material 6: Tipografi dalam DKV -->
+                <div class="material-page" data-material-id="6">
+                    <h3>Penerapan Tipografi dalam DKV</h3>
+                    <div class="material-body">
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <div class="app-icon"><i class="fas fa-stamp"></i></div>
+                                <h4>Logo</h4>
+                                <p>Font dipilih untuk mencerminkan identitas brand. Kreativitas dalam modifikasi huruf menghasilkan logo yang unik dan memorable.</p>
+                            </div>
+                            <div class="application-card">
+                                <div class="app-icon"><i class="fas fa-image"></i></div>
+                                <h4>Poster</h4>
+                                <p>Tipografi digunakan untuk menarik perhatian dengan font display yang bold. Hierarki teks mengarahkan mata pembaca.</p>
+                            </div>
+                            <div class="application-card">
+                                <div class="app-icon"><i class="fas fa-box"></i></div>
+                                <h4>Kemasan</h4>
+                                <p>Font dipilih untuk mengkomunikasikan nilai produk. Legibility penting untuk informasi produk yang krusial.</p>
+                            </div>
+                            <div class="application-card">
+                                <div class="app-icon"><i class="fas fa-share-alt"></i></div>
+                                <h4>Media Sosial</h4>
+                                <p>Font yang eye-catching untuk feed, namun tetap readable pada ukuran kecil. Consistency brand melalui pilihan font.</p>
+                            </div>
+                            <div class="application-card">
+                                <div class="app-icon"><i class="fas fa-globe"></i></div>
+                                <h4>Website</h4>
+                                <p>Readability dan legibility adalah prioritas. Font harus optimal di berbagai ukuran layar dan browser.</p>
+                            </div>
+                            <div class="application-card">
+                                <div class="app-icon"><i class="fas fa-newspaper"></i></div>
+                                <h4>Publikasi Digital</h4>
+                                <p>Tipografi untuk e-book, majalah digital, dan konten online dengan fokus pada user experience pembacaan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="material-buttons">
+                <button id="prevMaterial" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Sebelumnya</button>
+                <span id="materialProgress" class="material-progress">1 / 6</span>
+                <button id="nextMaterial" class="btn btn-secondary">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Font Gallery Section -->
+        <section id="fontGallerySection" class="dashboard-content hidden">
+            <div class="section-header">
+                <button class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <h2>Galeri Font</h2>
+            </div>
+            
+            <div class="font-gallery">
+                <!-- Font items akan di-generate oleh JavaScript -->
+            </div>
+
+            <!-- Font Detail Modal -->
+            <div id="fontModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="modal-close">&times;</span>
+                    <div class="modal-body">
+                        <h3 id="modalFontName">Font Name</h3>
+                        <div class="modal-font-preview" id="modalFontPreview"></div>
+                        <div class="modal-info">
+                            <div class="info-group">
+                                <h4>Sampel Teks</h4>
+                                <p id="modalSampleText">The quick brown fox jumps over the lazy dog</p>
+                            </div>
+                            <div class="info-group">
+                                <h4>Jenis</h4>
+                                <p id="modalFontType">Font Type</p>
+                            </div>
+                            <div class="info-group">
+                                <h4>Penggunaan yang Sesuai</h4>
+                                <ul id="modalUsage"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="gamesSection" class="dashboard-content hidden">
+            <div class="section-header">
+                <button class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <h2>Permainan Edukatif</h2>
+            </div>
+
+            <div class="games-menu">
+                <!-- Game 1: Tebak Jenis Huruf -->
+                <div class="game-card" data-game="guess-font-type">
+                    <div class="game-icon"><i class="fas fa-question-circle"></i></div>
+                    <h3>Tebak Jenis Huruf</h3>
+                    <p>Identifikasi jenis font yang ditampilkan</p>
+                    <div class="game-meta">
+                        <span>⭐ 10 poin per soal</span>
+                        <span>📊 5 soal</span>
+                    </div>
+                    <button class="btn btn-primary btn-play">Mainkan</button>
+                </div>
+
+                <!-- Game 2: Mencocokkan Font dan Karakter -->
+                <div class="game-card" data-game="match-font-character">
+                    <div class="game-icon"><i class="fas fa-link"></i></div>
+                    <h3>Mencocokkan Font & Karakter</h3>
+                    <p>Hubungkan font dengan karakteristiknya</p>
+                    <div class="game-meta">
+                        <span>⭐ 8 poin per soal</span>
+                        <span>📊 6 pasangan</span>
+                    </div>
+                    <button class="btn btn-primary btn-play">Mainkan</button>
+                </div>
+
+                <!-- Game 3: Memory Card Font -->
+                <div class="game-card" data-game="memory-card">
+                    <div class="game-icon"><i class="fas fa-th"></i></div>
+                    <h3>Memory Card Font</h3>
+                    <p>Cari pasangan nama dan contoh font</p>
+                    <div class="game-meta">
+                        <span>⭐ 5 poin per pasangan</span>
+                        <span>📊 8 pasangan</span>
+                    </div>
+                    <button class="btn btn-primary btn-play">Mainkan</button>
+                </div>
+
+                <!-- Game 4: Roda Keberuntungan Tipografi -->
+                <div class="game-card" data-game="fortune-wheel">
+                    <div class="game-icon"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Roda Keberuntungan Tipografi</h3>
+                    <p>Jawab pertanyaan acak dan raih hadiah</p>
+                    <div class="game-meta">
+                        <span>⭐ Hingga 25 poin</span>
+                        <span>📊 Unlimited</span>
+                    </div>
+                    <button class="btn btn-primary btn-play">Mainkan</button>
+                </div>
+            </div>
+
+            <!-- Game Container -->
+            <div id="gameContainer" class="game-container hidden"></div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessmentSection" class="dashboard-content hidden">
+            <div class="section-header">
+                <button class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <h2>Asesmen Akhir</h2>
+            </div>
+
+            <div id="assessmentStart" class="assessment-start">
+                <div class="assessment-info">
+                    <h3>Asesmen Tipografi</h3>
+                    <div class="info-box">
+                        <p><i class="fas fa-file-alt"></i> <strong>Jumlah Soal:</strong> 20</p>
+                        <p><i class="fas fa-hourglass-half"></i> <strong>Waktu:</strong> 30 menit</p>
+                        <p><i class="fas fa-list"></i> <strong>Jenis Soal:</strong> Pilihan ganda, Benar/Salah, Menjodohkan</p>
+                        <p><i class="fas fa-check"></i> <strong>Passing Score:</strong> 70</p>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="startAssessmentBtn">Mulai Asesmen</button>
+                </div>
+            </div>
+
+            <div id="assessmentContent" class="assessment-content hidden">
+                <div class="assessment-header">
+                    <div class="assessment-progress">
+                        <p id="questionNumber">Soal 1 dari 20</p>
+                    </div>
+                    <div class="assessment-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">30:00</span>
+                    </div>
+                </div>
+
+                <div id="questionsContainer" class="questions-container">
+                    <!-- Questions akan di-generate oleh JavaScript -->
+                </div>
+
+                <div class="assessment-buttons">
+                    <button class="btn btn-secondary" id="prevQuestion">
+                        <i class="fas fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <span id="questionProgress" class="question-progress">1 / 20</span>
+                    <button class="btn btn-secondary" id="nextQuestion">
+                        Selanjutnya <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <button class="btn btn-danger" id="submitAssessment" style="margin-top: 20px; width: 100%;">
+                    Selesaikan dan Kirim Jawaban
+                </button>
+            </div>
+
+            <div id="assessmentResults" class="assessment-results hidden">
+                <div class="results-card">
+                    <h2>Hasil Asesmen</h2>
+                    <div class="result-score">
+                        <div id="scoreCircle" class="score-circle">
+                            <span id="finalScore">0</span>
+                            <span>/ 100</span>
+                        </div>
+                    </div>
+                    <div class="result-details">
+                        <p><strong>Nama:</strong> <span id="resultName"></span></p>
+                        <p><strong>Skor Akhir:</strong> <span id="resultScore"></span></p>
+                        <p><strong>Jawaban Benar:</strong> <span id="correctAnswers"></span></p>
+                        <p><strong>Jawaban Salah:</strong> <span id="wrongAnswers"></span></p>
+                        <p><strong>Persentase:</strong> <span id="percentage"></span>%</p>
+                    </div>
+                    <div id="resultPredicate" class="result-predicate"></div>
+                    <div id="certificateContainer" class="hidden" style="margin-top: 20px;">
+                        <p style="color: #27ae60; font-weight: bold;">✓ Anda berhak mendapatkan sertifikat!</p>
+                        <button class="btn btn-success" id="viewCertificateBtn">Lihat Sertifikat</button>
+                    </div>
+                    <button class="btn btn-primary" id="backToDashboard" style="margin-top: 20px; width: 100%;">
+                        Kembali ke Dashboard
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profileSection" class="dashboard-content hidden">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Nama Peserta</h2>
+                        <p id="profileJoinDate">Bergabung: --</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <h4>Skor Tertinggi</h4>
+                        <p id="profileHighScore">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Asesmen Diselesaikan</h4>
+                        <p id="profileAssessments">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Total Poin Permainan</h4>
+                        <p id="profileGamePoints">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Lencana Diperoleh</h4>
+                        <p id="profileBadgesCount">0</p>
+                    </div>
+                </div>
+
+                <div class="profile-badges">
+                    <h3>Lencana Pencapaian</h3>
+                    <div class="badges-container" id="badgesContainer">
+                        <!-- Badges akan di-generate oleh JavaScript -->
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" id="resetDataBtn">
+                        <i class="fas fa-redo"></i> Reset Data
+                    </button>
+                    <button class="btn btn-danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- High Scores Section -->
+        <section id="highScoresSection" class="dashboard-content hidden">
+            <div class="section-header">
+                <button class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <h2>Skor Tertinggi</h2>
+            </div>
+
+            <div class="highscores-container">
+                <div class="highscores-list" id="highscoresList">
+                    <!-- High scores akan di-generate oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate Modal -->
+        <div id="certificateModal" class="modal hidden">
+            <div class="modal-content modal-certificate">
+                <span class="modal-close">&times;</span>
+                <div id="certificateContent" class="certificate">
+                    <!-- Certificate akan di-generate oleh JavaScript -->
+                </div>
+                <div class="certificate-actions">
+                    <button class="btn btn-secondary" id="downloadCertificate">
+                        <i class="fas fa-download"></i> Unduh PNG
+                    </button>
+                    <button class="btn btn-secondary" id="printCertificate">
+                        <i class="fas fa-print"></i> Cetak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <p>&copy; Aplikasi ini didesain oleh Bambang Herlandi, S.Kom., Gr. dan digenerate oleh AI - 2026</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
